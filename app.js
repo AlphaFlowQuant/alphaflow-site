@@ -6,6 +6,12 @@ zh:{tabs:[["home","首頁"],["author","作者"],["scripts","指標"],["access","
 grps:[["all","全部 (9)"],["main-inv","主圖私邀 (5)"],["main-open","主圖開源 (1)"],["sub-inv","副圖私邀 (1)"],["sub-open","副圖開源 (2)"]],
 trial:"一律免費試用 14 天，滿意再續約｜單支私邀統一計費（免綁信用卡，到期自動收回權限）",
 heroT:"AlphaFlow Quant 量化趨勢指標",heroD:"以白柱多頭推進、淺綠柱空頭修正與天藍柱盤整過渡，將價量結構收斂至清晰圖表。",
+homeBlocks:[
+  ["動態波動通道與階梯柱","結合上下動態波動軌道與垂直階梯柱狀帶（白柱多頭推進、淺薄荷綠柱空頭修正、天藍柱過渡盤整），一眼辨識當前趨勢格局。"],
+  ["異常相對量能統計標記","以公開 OHLCV 比例與移動均量倍數偵測顯著放量波動，輔助區分實質資金參與與低量橫盤雜訊（非委託簿或特定帳戶明細）。"],
+  ["結構轉強弱連續追蹤","在波段推進過程中評估動能斜率與均線排列，透過狀態記憶閘門抑制連續 K 棒重複洗版，降低追高與盤整焦慮。"],
+  ["收盤確認與跨週期面板","支援 TradingView 雲端快訊與免費版帳號載入；高週期（MTF）欄位鎖定已收盤確認值以防重繪，內建繁中／英文切換。"]
+],
 bTry:"申請 14 天免費試用",bDir:"瀏覽 9 支指標",bBack:"← 返回指標目錄",bDet:"查看詳情",bTv:"前往 TradingView 腳本頁",bFree:"免費加入 TradingView 圖表",
 inv:"私邀 · 免費試用 14 天",opn:"免費開源",lim:"使用限制：",
 auth:"AlphaFlowQuant 開發理念",authD:"專注可驗證的價量數學規則，透過狀態記憶閘門抑制重複洗版，高週期欄位鎖定已收盤確認值以防重繪，支援歐美與亞洲配色切換。",
@@ -17,6 +23,12 @@ en:{tabs:[["home","Home"],["author","Author"],["scripts","Scripts"],["access","A
 grps:[["all","All (9)"],["main-inv","Main Invite (5)"],["main-open","Main Open (1)"],["sub-inv","Sub Invite (1)"],["sub-open","Sub Open (2)"]],
 trial:"14-day free trial on every invite-only script | Flat per-script rate, no card required",
 heroT:"AlphaFlow Quant Indicators",heroD:"Stepped white, soft mint, and sky-blue columns distill volatility range and volume structure onto clean charts.",
+homeBlocks:[
+  ["Adaptive Bands & Stepped Columns","Dynamic upper/lower volatility bands paired with white, soft mint, and sky-blue stepped columns to clarify market regime."],
+  ["Relative Volume Outlier Cues","Estimates notable volume expansion from public OHLCV ratios and moving-average multiples (not order-book depth)."],
+  ["Trend Strength State Tracking","Evaluates momentum slope and moving-average alignment with state-memory gating to cut repetitive bar-by-bar cues."],
+  ["Closed-Bar MTF & Alerts","Works on free TradingView accounts with cloud alerts; higher-timeframe slots lock on confirmed bar closes."]
+],
 bTry:"Request 14-Day Trial",bDir:"Browse 9 Scripts",bBack:"← Back to Scripts",bDet:"Details",bTv:"Open on TradingView",bFree:"Use Free on TradingView",
 inv:"Invite-Only · 14-Day Trial",opn:"Open-Source",lim:"Limitations: ",
 auth:"AlphaFlowQuant Design Philosophy",authD:"Built on deterministic OHLCV math with state-memory gating to reduce repeat cues and closed-bar higher-timeframe confirmation.",
@@ -29,7 +41,7 @@ const $=id=>document.getElementById(id),card=(s,t)=>`<article class="card"><span
 const render=()=>{const t=T[lang];document.documentElement.lang=lang==="zh"?"zh-Hant":"en";$("langBtn").textContent=lang==="zh"?"繁中 | EN":"EN | 繁中";
 $("tabs").innerHTML=t.tabs.map(([k,v])=>`<button class="${tab===k?"on":""}" data-tab="${k}">${v}</button>`).join("");
 let h=`<div class="trial">${t.trial}</div>`;
-if(tab==="home")h+=`<section class="hero"><div class="card"><h1>${t.heroT}</h1><p class="muted">${t.heroD}</p><div class="btns"><button class="btn pri" data-tab="access">${t.bTry}</button><button class="btn" data-tab="scripts">${t.bDir}</button></div></div><div class="chart"><img src="images/adaptive-range.png" alt="AlphaFlow"></div></section><div class="card" style="margin-top:14px"><iframe class="video" src="${ytUrl}" allowfullscreen></iframe></div>`;
+if(tab==="home")h+=`<section class="hero"><div class="card"><h1>${t.heroT}</h1><p class="muted">${t.heroD}</p><div class="btns"><button class="btn pri" data-tab="access">${t.bTry}</button><button class="btn" data-tab="scripts">${t.bDir}</button></div></div><div class="chart"><img src="images/adaptive-range.png" alt="AlphaFlow"></div></section><div class="grid" style="margin-top:14px">${t.homeBlocks.map(([k,v])=>`<article class="card"><h3>${k}</h3><p class="muted" style="margin-top:6px">${v}</p></article>`).join("")}</div><div class="card" style="margin-top:14px"><iframe class="video" src="${ytUrl}" allowfullscreen></iframe></div>`;
 if(tab==="author")h+=`<section class="hero"><div class="card"><h2>${t.auth}</h2><p class="muted">${t.authD}</p></div><div class="chart"><img src="images/adaptive-range.png" alt="Stepped Columns"></div></section>`;
 if(tab==="scripts"){const cur=D.scripts.find(x=>x.id===sel);h+=cur?`<button class="btn" id="bk">${t.bBack}</button><div class="card" style="margin-top:12px"><span class="badge ${cur.paid?"":"free"}">${cur.paid?t.inv:t.opn}</span><div class="chart"><img src="${cur.img}" alt="${cur.name}"></div><h2>${cur.name}</h2><p>${cur[lang]}</p><p class="muted" style="margin-top:8px"><b>${t.lim}</b>${lang==="zh"?cur.limZh:cur.limEn}</p><div class="btns">${cur.paid?`<button class="btn pri" data-tab="access">${t.bTry}</button>`:""}<a class="btn" href="${cur.url}" target="_blank" rel="noopener">${cur.paid?t.bTv:t.bFree}</a></div></div>`:`<div class="filters">${t.grps.map(([k,v])=>`<button class="btn ${grp===k?"pri":""}" data-grp="${k}">${v}</button>`).join("")}</div><div class="grid">${D.scripts.filter(x=>grp==="all"||x.grp===grp).map(s=>card(s,t)).join("")}</div>`;}
 if(tab==="access")h+=`<div class="prices">${D.prices.map(p=>`<div class="price"><div>${lang==="zh"?p[0]:p[1]}</div><b>${p[2]}</b><div class="muted">${p[3]}</div></div>`).join("")}</div><div class="card"><p>${t.steps}</p></div>`;
