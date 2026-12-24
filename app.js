@@ -1,0 +1,42 @@
+(()=>{
+const D=window.AF_DATA,T={
+zh:{tabs:[["home","首頁"],["author","作者"],["scripts","指標"],["access","訂閱安裝"],["risk","風險"],["faq","問答"]],
+grps:[["all","全部 (9)"],["main-inv","主圖私邀 (5)"],["main-open","主圖開源 (1)"],["sub-inv","副圖私邀 (1)"],["sub-open","副圖開源 (2)"]],
+trial:"一律免費試用 14 天，滿意再續約｜單支私邀統一計費（免綁信用卡，到期自動收回權限）",
+heroT:"AlphaFlow Quant 量化趨勢指標",heroD:"以白柱多頭推進、淺綠柱空頭修正與天藍柱盤整過渡，將價量結構收斂至清晰圖表。",
+bTry:"申請 14 天免費試用",bDir:"瀏覽 9 支指標",bBack:"← 返回指標目錄",bDet:"查看詳情",bTv:"前往 TradingView 腳本頁",bFree:"免費加入 TradingView 圖表",
+inv:"私邀 · 免費試用 14 天",opn:"免費開源",lim:"使用限制：",
+auth:"AlphaFlowQuant 開發理念",authD:"專注可驗證的價量數學規則，透過狀態記憶閘門抑制重複洗版，高週期欄位鎖定已收盤確認值以防重繪，支援歐美與亞洲配色切換。",
+steps:"開通與載入 4 步驟：1. 提交區分大小寫的 TradingView 帳號 → 2. 手動設定 14 天試用到期日 → 3. 圖表「指標 → Invite-Only Scripts」直接載入 → 4. 滿意後依期別續約展延。",
+risk:"風險評估與模型限制",riskD:"1. 通道、均線與 MACD 皆具滯後性，橫盤可能反覆穿越。2. 量能標記由公開 OHLCV 比例推估，非委託簿明細。3. 僅供技術分析教學研究，不構成投資建議。",
+faq:"常見問答",faqD:"免下載安裝檔，授權後於站內直接載入；帳號需區分大小寫；6 支私邀腳本皆享 14 天免費試用與單支統一費率。",
+foot:"僅供教育與研究示範，不構成投資或交易建議。聯絡信箱："},
+en:{tabs:[["home","Home"],["author","Author"],["scripts","Scripts"],["access","Access"],["risk","Risk"],["faq","FAQ"]],
+grps:[["all","All (9)"],["main-inv","Main Invite (5)"],["main-open","Main Open (1)"],["sub-inv","Sub Invite (1)"],["sub-open","Sub Open (2)"]],
+trial:"14-day free trial on every invite-only script | Flat per-script rate, no card required",
+heroT:"AlphaFlow Quant Indicators",heroD:"Stepped white, soft mint, and sky-blue columns distill volatility range and volume structure onto clean charts.",
+bTry:"Request 14-Day Trial",bDir:"Browse 9 Scripts",bBack:"← Back to Scripts",bDet:"Details",bTv:"Open on TradingView",bFree:"Use Free on TradingView",
+inv:"Invite-Only · 14-Day Trial",opn:"Open-Source",lim:"Limitations: ",
+auth:"AlphaFlowQuant Design Philosophy",authD:"Built on deterministic OHLCV math with state-memory gating to reduce repeat cues and closed-bar higher-timeframe confirmation.",
+steps:"4-step setup: 1. Submit case-sensitive TradingView username -> 2. Manual 14-day expiration access -> 3. Load via Indicators -> Invite-Only Scripts -> 4. Renew by term if satisfied.",
+risk:"Risk & Model Limitations",riskD:"1. Range filters, MAs, and MACD lag in sideways chop. 2. Volume cues estimate OHLCV geometry, not order-book depth. 3. Educational software demo only; not financial advice.",
+faq:"Frequently Asked Questions",faqD:"No file downloads required; usernames are case-sensitive; all 6 invite-only scripts share the same 14-day trial and flat pricing.",
+foot:"Educational and research demonstration only; not financial advice. Contact: "}};
+let lang="zh",tab="home",grp="all",sel=null;
+const $=id=>document.getElementById(id),card=(s,t)=>`<article class="card"><span class="badge ${s.paid?"":"free"}">${s.paid?t.inv:t.opn}</span><div class="chart"><img src="${s.img}" alt="${s.name}"></div><h3>${s.name}</h3><p class="muted">${s[lang]}</p><div class="btns"><button class="btn pri" data-id="${s.id}">${t.bDet}</button><a class="btn" href="${s.url}" target="_blank" rel="noopener">${s.paid?t.bTv:t.bFree}</a></div></article>`;
+const render=()=>{const t=T[lang];document.documentElement.lang=lang==="zh"?"zh-Hant":"en";$("langBtn").textContent=lang==="zh"?"繁中 | EN":"EN | 繁中";
+$("tabs").innerHTML=t.tabs.map(([k,v])=>`<button class="${tab===k?"on":""}" data-tab="${k}">${v}</button>`).join("");
+let h=`<div class="trial">${t.trial}</div>`;
+if(tab==="home")h+=`<section class="hero"><div class="card"><h1>${t.heroT}</h1><p class="muted">${t.heroD}</p><div class="btns"><button class="btn pri" data-tab="access">${t.bTry}</button><button class="btn" data-tab="scripts">${t.bDir}</button></div></div><div class="chart"><img src="images/adaptive-range.png" alt="AlphaFlow"></div></section><div class="card" style="margin-top:14px"><iframe class="video" src="https://youtube.com{D.videoId}" allowfullscreen></iframe></div>`;
+if(tab==="author")h+=`<section class="hero"><div class="card"><h2>${t.auth}</h2><p class="muted">${t.authD}</p></div><div class="chart"><img src="images/adaptive-range.png" alt="Stepped Columns"></div></section>`;
+if(tab==="scripts"){const cur=D.scripts.find(x=>x.id===sel);h+=cur?`<button class="btn" id="bk">${t.bBack}</button><div class="card" style="margin-top:12px"><span class="badge ${cur.paid?"":"free"}">${cur.paid?t.inv:t.opn}</span><div class="chart"><img src="${cur.img}" alt="${cur.name}"></div><h2>${cur.name}</h2><p>${cur[lang]}</p><p class="muted" style="margin-top:8px"><b>${t.lim}</b>${lang==="zh"?cur.limZh:cur.limEn}</p><div class="btns">${cur.paid?`<button class="btn pri" data-tab="access">${t.bTry}</button>`:""}<a class="btn" href="${cur.url}" target="_blank" rel="noopener">${cur.paid?t.bTv:t.bFree}</a></div></div>`:`<div class="filters">${t.grps.map(([k,v])=>`<button class="btn ${grp===k?"pri":""}" data-grp="${k}">${v}</button>`).join("")}</div><div class="grid">${D.scripts.filter(x=>grp==="all"||x.grp===grp).map(s=>card(s,t)).join("")}</div>`;}
+if(tab==="access")h+=`<div class="prices">${D.prices.map(p=>`<div class="price"><div>${lang==="zh"?p[0]:p[1]}</div><b>${p[2]}</b><div class="muted">${p[3]}</div></div>`).join("")}</div><div class="card"><p>${t.steps}</p></div>`;
+if(tab==="risk")h+=`<div class="card"><h2>${t.risk}</h2><p class="muted">${t.riskD}</p></div>`;
+if(tab==="faq")h+=`<div class="card"><h2>${t.faq}</h2><p class="muted">${t.faqD}</p></div>`;
+$("view").innerHTML=h;$("foot").textContent=t.foot+D.email;
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;sel=null;render()});
+document.querySelectorAll("[data-grp]").forEach(b=>b.onclick=()=>{grp=b.dataset.grp;render()});
+document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{sel=b.dataset.id;render()});
+if($("bk"))$("bk").onclick=()=>{sel=null;render()};};
+$("langBtn").onclick=()=>{lang=lang==="zh"?"en":"zh";render()};render();
+})();
