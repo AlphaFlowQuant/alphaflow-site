@@ -1,3 +1,5 @@
+const ytUrl = "https://youtube.com/embed/${window.AF_DATA.videoId}";
+const socialLinks = [["TradingView", window.AF_DATA.links.tv], ["X", window.AF_DATA.links.x], ["YouTube", window.AF_DATA.links.yt]];
 (()=>{
 const D=window.AF_DATA,T={
 zh:{tabs:[["home","首頁"],["author","作者"],["scripts","指標"],["access","訂閱安裝"],["risk","風險"],["faq","問答"]],
@@ -27,13 +29,13 @@ const $=id=>document.getElementById(id),card=(s,t)=>`<article class="card"><span
 const render=()=>{const t=T[lang];document.documentElement.lang=lang==="zh"?"zh-Hant":"en";$("langBtn").textContent=lang==="zh"?"繁中 | EN":"EN | 繁中";
 $("tabs").innerHTML=t.tabs.map(([k,v])=>`<button class="${tab===k?"on":""}" data-tab="${k}">${v}</button>`).join("");
 let h=`<div class="trial">${t.trial}</div>`;
-if(tab==="home")h+=`<section class="hero"><div class="card"><h1>${t.heroT}</h1><p class="muted">${t.heroD}</p><div class="btns"><button class="btn pri" data-tab="access">${t.bTry}</button><button class="btn" data-tab="scripts">${t.bDir}</button></div></div><div class="chart"><img src="images/adaptive-range.png" alt="AlphaFlow"></div></section><div class="card" style="margin-top:14px"><iframe class="video" src="https://youtube.com{D.videoId}" allowfullscreen></iframe></div>`;
+if(tab==="home")h+=`<section class="hero"><div class="card"><h1>${t.heroT}</h1><p class="muted">${t.heroD}</p><div class="btns"><button class="btn pri" data-tab="access">${t.bTry}</button><button class="btn" data-tab="scripts">${t.bDir}</button></div></div><div class="chart"><img src="images/adaptive-range.png" alt="AlphaFlow"></div></section><div class="card" style="margin-top:14px"><iframe class="video" src="${ytUrl}" allowfullscreen></iframe></div>`;
 if(tab==="author")h+=`<section class="hero"><div class="card"><h2>${t.auth}</h2><p class="muted">${t.authD}</p></div><div class="chart"><img src="images/adaptive-range.png" alt="Stepped Columns"></div></section>`;
 if(tab==="scripts"){const cur=D.scripts.find(x=>x.id===sel);h+=cur?`<button class="btn" id="bk">${t.bBack}</button><div class="card" style="margin-top:12px"><span class="badge ${cur.paid?"":"free"}">${cur.paid?t.inv:t.opn}</span><div class="chart"><img src="${cur.img}" alt="${cur.name}"></div><h2>${cur.name}</h2><p>${cur[lang]}</p><p class="muted" style="margin-top:8px"><b>${t.lim}</b>${lang==="zh"?cur.limZh:cur.limEn}</p><div class="btns">${cur.paid?`<button class="btn pri" data-tab="access">${t.bTry}</button>`:""}<a class="btn" href="${cur.url}" target="_blank" rel="noopener">${cur.paid?t.bTv:t.bFree}</a></div></div>`:`<div class="filters">${t.grps.map(([k,v])=>`<button class="btn ${grp===k?"pri":""}" data-grp="${k}">${v}</button>`).join("")}</div><div class="grid">${D.scripts.filter(x=>grp==="all"||x.grp===grp).map(s=>card(s,t)).join("")}</div>`;}
 if(tab==="access")h+=`<div class="prices">${D.prices.map(p=>`<div class="price"><div>${lang==="zh"?p[0]:p[1]}</div><b>${p[2]}</b><div class="muted">${p[3]}</div></div>`).join("")}</div><div class="card"><p>${t.steps}</p></div>`;
 if(tab==="risk")h+=`<div class="card"><h2>${t.risk}</h2><p class="muted">${t.riskD}</p></div>`;
 if(tab==="faq")h+=`<div class="card"><h2>${t.faq}</h2><p class="muted">${t.faqD}</p></div>`;
-$("view").innerHTML=h;$("foot").textContent=t.foot+D.email;
+$("view").innerHTML=h;$("foot").innerHTML = t.foot + D.email + " · " + socialLinks.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(" · ");
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;sel=null;render()});
 document.querySelectorAll("[data-grp]").forEach(b=>b.onclick=()=>{grp=b.dataset.grp;render()});
 document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{sel=b.dataset.id;render()});
