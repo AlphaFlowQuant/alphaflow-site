@@ -50,4 +50,7 @@ nav button.on{background:linear-gradient(90deg,#0284c7,#2563eb);border-color:#38
 footer{border-top-color:#1e293b;color:#94a3b8}
 footer a{color:#7dd3fc;text-decoration:none}
 @media(min-width:960px){.card h1{font-size:34px}}
+.sec-h{margin:22px 0 8px;font-size:19px;color:#f8fafc;border-left:4px solid #38bdf8;padding-left:10px}
+.grid3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:960px){.grid3{grid-template-columns:repeat(3,1fr)}}
 
