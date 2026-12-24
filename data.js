@@ -1,5 +1,5 @@
 window.AF_DATA = {
-  email: "support@alphaflowquant.com",
+  email: "alphaflowquant@gmail.com",
   videoId: "_6twydmWPBc",
   links: { tv: "https://tradingview.com", x: "https://x.com", yt: "https://youtube.com" },
   prices: [
