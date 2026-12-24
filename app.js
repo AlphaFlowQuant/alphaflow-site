@@ -6,7 +6,7 @@ const D=window.AF_DATA,T={
 zh:{tabs:[["home","首頁"],["author","作者"],["scripts","指標"],["access","訂閱安裝"],["risk","風險"],["faq","問答"]],
 grps:[["all","全部 (9)"],["main-inv","主圖私邀 (5)"],["main-open","主圖開源 (1)"],["sub-inv","副圖私邀 (1)"],["sub-open","副圖開源 (2)"]],
 trial:"一律免費試用 14 天，滿意再續約｜單支私邀統一計費（免綁信用卡，到期自動收回權限）",
-heroT:"AlphaFlow Quant 量化趨勢指標",heroD:"以白柱多頭推進、淺綠柱空頭修正與天藍柱盤整過渡，將價量結構收斂至清晰圖表。",
+heroT:"AlphaFlow Quant 量化趨勢指標",heroD:"專為 TradingView 交易者打造的 Pine Script 視覺化工具庫，涵蓋台股、美股、期貨與加密貨幣。全站收錄 6 支邀請制進階腳本與 3 支免費開源輔助工具，將動態波動軌道、白／淺綠／天藍階梯柱、相對成交量（RVOL）與已收盤跨週期（1h / 4h / 1D）狀態收斂在同一張乾淨圖表上，減少盤中追高與多副圖互相衝突的雜訊。<br><br><b>怎麼開始（一律先試用 14 天，滿意再續約）：</b><br>1. 先免費載入 3 支開源工具，熟悉介面與配色切換。<br>2. 來信 alphaflowquant@gmail.com 提供指標名稱與區分大小寫的 TradingView 帳號，手動開通 14 天試用到期日（免綁信用卡、不自動扣款）。<br>3. 實盤驗證合用後，再依月、季、半年或年繳續約展延。",
 homeBlocks:[
   ["動態波動通道與階梯柱","結合上下動態波動軌道與垂直階梯柱狀帶（白柱多頭推進、淺薄荷綠柱空頭修正、天藍柱過渡盤整），一眼辨識當前趨勢格局。"],
   ["異常相對量能統計標記","以公開 OHLCV 比例與移動均量倍數偵測顯著放量波動，輔助區分實質資金參與與低量橫盤雜訊（非委託簿或特定帳戶明細）。"],
@@ -31,7 +31,7 @@ foot:"僅供教育與研究示範，不構成投資或交易建議。聯絡信�
 en:{tabs:[["home","Home"],["author","Author"],["scripts","Scripts"],["access","Access"],["risk","Risk"],["faq","FAQ"]],
 grps:[["all","All (9)"],["main-inv","Main Invite (5)"],["main-open","Main Open (1)"],["sub-inv","Sub Invite (1)"],["sub-open","Sub Open (2)"]],
 trial:"14-day free trial on every invite-only script | Flat per-script rate, no card required",
-heroT:"AlphaFlow Quant Indicators",heroD:"Stepped white, soft mint, and sky-blue columns distill volatility range and volume structure onto clean charts.",
+heroT:"AlphaFlow Quant Indicators",heroD:"An independent Pine Script visual toolkit for TradingView across equities, futures, and crypto. Featuring 6 invite-only scripts and 3 open-source utilities, it brings adaptive volatility bands, white/soft-mint/sky-blue stepped columns, relative volume (RVOL), and closed-bar MTF status (1h / 4h / 1D) onto clean charts.<br><br><b>How to start (14-day free trial on every invite-only script):</b><br>1. Add the 3 open-source scripts for free to test the layout.<br>2. Email alphaflowquant@gmail.com with the script name and your exact case-sensitive TradingView username for a manual 14-day expiration trial (no card required).<br>3. Renew by term only if it fits your workflow.",
 homeBlocks:[
   ["Adaptive Bands & Stepped Columns","Dynamic upper/lower volatility bands paired with white, soft mint, and sky-blue stepped columns to clarify market regime."],
   ["Relative Volume Outlier Cues","Estimates notable volume expansion from public OHLCV ratios and moving-average multiples (not order-book depth)."],
