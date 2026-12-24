@@ -6,12 +6,10 @@ window.AF_PAGES = {
       ["數據紀律｜收盤確認不重繪", "高週期（MTF）面板鎖定已收盤確認值，波段供需帶等待右側確認 K 棒收盤才鎖定，寧可保留合理延遲也不讓歷史訊號事後消失。"]
     ],
     labels: [
-      ["偏多轉折", "動態中軸上方", "價格由下往上收盤站回動態趨勢中軸且短中期均線斜率轉正時標記，代表歷史統計上空方動能減弱、進入偏多結構觀察區。"],
-      ["偏空轉折", "保護線下方", "價格收盤跌破動態趨勢保護線並伴隨動能轉負時標記；設定面板支援歐美綠漲紅跌與亞洲紅漲綠跌配色切換。"],
-      ["高量偏多異常", "OHLCV 統計", "單根 K 棒成交量顯著高於 20 期移動均量且收盤偏強（由公開 OHLCV 幾何比例推估，非交易所委託簿或特定帳戶明細）。"],
-      ["高量偏空異常", "上緣波動警示", "價格處於動態通道上緣附近且出現異常放量滯漲或長上影線時標記，提醒留意短線波動率擴大與回測風險。"],
-      ["結構轉強", "動能延續", "K 棒收盤站穩動態均線之上且波動通道持續向上擴張，處於趨勢延續統計區間。"],
-      ["結構轉弱", "動能放緩", "價格跌破短期動能支撐且階梯柱轉為淺薄荷綠或天藍，顯示上攻動能放緩或進入橫盤整理。"]
+      ["類別 1｜趨勢與階梯柱", "動態通道與多空階梯帶", "images/adaptive-range.png", "適用主圖私邀系列。中央濾波中軸轉為連續垂直階梯柱：白柱代表多頭推進、淺薄荷綠柱代表空頭修正、天藍柱代表過渡盤整。搭配黃色上下動態波動軌道與狀態記憶閘門，先確認柱色與台階是否持續推進，可避免在通道邊緣因單根反彈重複進出。"],
+      ["類別 2｜量能異常標記", "相對量能與高量統計提示", "images/rvol-volatility-dashboard.png", "涵蓋主圖高量偏多／偏空徽章與副圖 RVOL 柱狀圖。以單根成交量對比 20 期移動均量（1.5x 溫和放量、2.0x 明顯放量）及公開 OHLCV 比例推估買賣壓分布，協助區分實質參與與低量橫盤雜訊（非交易所委託簿或特定帳戶明細）。"],
+      ["類別 3｜結構與時段邊界", "波段供需帶與三大時段盒", "images/swing-structure.png", "涵蓋右側 10 根確認鎖定的紅色 RES / 綠色 SUP 水平區帶（收盤突破轉虛線）、已結算 PDH / PDL / PWH / PWL 線，以及開源工具的美東亞洲盤、倫敦盤與紐約開盤 1 小時區間（NY ORB）與 50% 中軸。"],
+      ["類別 4｜動能與跨週期確認", "四色 MACD 斜率與收盤 MTF", "images/impulse-macd-baseline.png", "涵蓋副圖 12/26/9 四色柱體斜率（區分多空擴張與趨緩）、等比例常態化白色成交量折線與 ±2.0 標準差包絡軌；主圖右上角跨週期（1h / 4h / 1D）欄位一律鎖定已收盤確認值以防重繪。"]
     ],
     author: [
       ["開發者背景｜AlphaFlowQuant", "長期撰寫與維護 Pine Script 技術分析工具，目前於 TradingView 公開發布 6 支邀請制腳本與 3 支免費開源輔助工具，並同步於 X 與 YouTube 分享圖表操作示範。"],
@@ -47,12 +45,10 @@ window.AF_PAGES = {
       ["Data Discipline | Confirmed Closes", "Higher-timeframe panels lock on confirmed bar closes and swing zones wait for right-side confirmation bars rather than repainting history."]
     ],
     labels: [
-      ["Bullish Pivot", "Above Midline", "Marked when price closes back above the adaptive midline with rising short-term average slope."],
-      ["Bearish Pivot", "Below Guard Line", "Marked when price closes below the protective line with negative momentum; supports Western and Asian color palettes."],
-      ["High-Vol Bullish", "OHLCV Estimate", "Flags volume well above the 20-bar average with firm closes (estimated from OHLCV geometry, not order-book depth)."],
-      ["High-Vol Bearish", "Upper Band Alert", "Flags elevated volume near upper range boundaries with stalled closes or upper wicks to highlight wider volatility."],
-      ["Trend Strong", "Continuation", "Closes hold above dynamic averages while adaptive volatility bands expand upward."],
-      ["Trend Weak", "Cooling Pace", "Price slips beneath short-term support and stepped columns turn soft mint or sky blue."]
+    ["Group 1 | Trend Regime", "Adaptive Bands & Stepped Columns", "images/adaptive-range.png", "Used across main-chart invite-only scripts. White (bullish advance), soft mint (bearish phase), and sky-blue (consolidation) stepped columns pair with dynamic upper/lower bands and state-memory gating to filter repeat bar cues."],
+    ["Group 2 | Volume Outliers", "Relative Volume & Surge Cues", "images/rvol-volatility-dashboard.png", "Unifies main-chart surge badges and subchart RVOL bars against the 20-bar baseline (1.5x elevated, 2.0x high activity). Estimated from public OHLCV ratios rather than Level 2 order-book depth."],
+    ["Group 3 | Structure & Sessions", "Swing Zones & Session Ranges", "images/swing-structure.png", "Combines confirmed 10-bar RES/SUP zones (dotted once breached), settled PDH/PDL/PWH/PWL lines, and open-source Asia, London, and NY ORB ranges with 50% midlines."],
+    ["Group 4 | Momentum & MTF", "4-Color MACD & Closed-Bar MTF", "images/impulse-macd-baseline.png", "Pairs 12/26/9 histogram slope states, a 65%-scaled white volume line, and +/-2.0 StdDev bands with closed-bar higher-timeframe (1h/4h/1D) status panels."]
     ],
     author: [
       ["Developer | AlphaFlowQuant", "Maintains 6 invite-only and 3 open-source TradingView scripts, paired with walkthroughs on X and YouTube."],
